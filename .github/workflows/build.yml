@@ -26,6 +26,10 @@ jobs:
         with:
           node-version: 20
 
+      - name: Validate content.json
+        run: |
+          node -e "const c=require('./src/lib/content.json');const n=c.menu.flatMap(x=>x.items).length;if(!n)throw new Error('menu is empty');console.log('OK categories='+c.menu.length+' items='+n)"
+
       - name: Install packer deps
         working-directory: src
         run: npm install --no-save --no-audit --no-fund esbuild@0.28.2 react@19.3.1 react-dom@19.3.1
