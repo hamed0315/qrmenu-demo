@@ -1,0 +1,7 @@
+
+node_modules/
+.next/
+src/ZHANET-Pages.html
+src/node_modules/
+npm-debug.log*
+.DS_Store

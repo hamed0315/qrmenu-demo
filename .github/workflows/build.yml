@@ -1,0 +1,50 @@
+
+name: Build single-file menu
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - '.github/workflows/build.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-menu
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install packer deps
+        working-directory: src
+        run: npm install --no-save --no-audit --no-fund esbuild@0.28.2 react@19.3.1 react-dom@19.3.1
+
+      - name: Pack to single HTML
+        working-directory: src
+        run: node pack.cjs
+
+      - name: Publish to index.html
+        run: mv ZHANET-Pages.html index.html
+
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          if git diff --cached --quiet; then
+            echo "index.html already up to date"
+          else
+            git commit -m "chore: rebuild menu bundle"
+            git push
+          fi

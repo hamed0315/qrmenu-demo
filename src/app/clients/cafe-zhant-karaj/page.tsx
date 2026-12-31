@@ -1,0 +1,5 @@
+const title='منوی دیجیتال کافه و رستوران ژانت | کرج',url='https://qr-menus.ir/clients/cafe-zhant-karaj',description='نمونه‌کار طراحی منوی فارسی ژانت؛ از حرکت حلقه‌های قهوه تا دسترسی سریع به قیمت‌ها روی موبایل.'
+export const metadata={title,description,alternates:{canonical:url}}
+const org={ '@context':'https://schema.org','@type':'Organization',name:'کافه و رستوران ژانت',url:'https://cafezhanet.ir/'}
+const work={'@context':'https://schema.org','@type':'CreativeWork',name:title,description,url,image:'https://qr-menus.ir/z/preview.webp'}
+export default function CaseStudy(){return <main style={{margin:'auto',maxWidth:900,padding:'5vw'}}>{[org,work].map(s=><script key={s.name} type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(s)}}/>)}<h1>{title}</h1><img style={{width:'100%',borderRadius:22}} src="/z/preview.webp" alt="نمای صفحهٔ نخست منوی ژانت با فنجان قهوه و حلقه‌های مسی"/><p>{description} دانه‌ها دور فنجان می‌چرخند، اما برای دیدن منو نیازی به انتظار نیست. فهرست فشرده برای مقایسهٔ قیمت‌ها و نمای تصویری برای مرور دسته‌ها از یک منبع داده استفاده می‌کنند.</p><a style={{color:'#ffa376'}} href={org.url}>مشاهده سایت ژانت ↗</a></main>}
